@@ -42,7 +42,7 @@ Write one short paragraph in present tense about what is wrong or missing withou
 
 ## Changes
 
-Describe new behavior in 1-5 high-level bullets.
+Describe only changes present in PR diff in 1-5 high-level bullets. Each statement must explain what PR adds, removes, or changes and why. Exclude unchanged behavior, statements that behavior stays the same, and work outside PR scope, even within bullets that also describe changes.
 
 - What changed and why.
 - What changed and why.
