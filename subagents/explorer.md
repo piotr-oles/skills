@@ -1,8 +1,8 @@
 ---
 name: explorer
 description: Fast codebase exploration - gathers context without making changes
-model: glm-5.2
-thinking: low
+model: gpt-6-luna
+thinking: medium
 included_tools: read, bash, web_search, code_search, fetch_content, get_search_content
 included_skills: agent-browser, librarian
 ---
