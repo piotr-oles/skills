@@ -24,6 +24,7 @@ Reachable only when you type them (`disable-model-invocation: true`).
 - **[address-pr](./skills/engineering/address-pr/SKILL.md)** — Fetch PR inline comments, reviews, and issue comments; address each one; commit and push.
 - **[create-pr](./skills/engineering/create-pr/SKILL.md)** — Create or update a pull request with a verified title, description, QA steps, and blast radius.
 - **[refactor](./skills/engineering/refactor/SKILL.md)** — Spot refactoring opportunities, map code smells to Fowler patterns, choose safe refactoring before feature work or cleanup.
+- **[reduce-complexity](./skills/engineering/reduce-complexity/SKILL.md)** — Reduce complexity within a task or fix a shared cause across the codebase.
 - **[design-an-interface](./skills/engineering/design-an-interface/SKILL.md)** — Generate multiple radically different interface designs for a module using parallel sub-agents.
 
 ### Model-invoked
