@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Reduce complexity
 
-Use one **next change** to measure complexity: what code and tests must change, what facts a maintainer must know, and how they find those facts. Fix one cause. Count work for callers and nearby modules, not only work at the fix site.
+Measure complexity by the work needed to make one plausible **next change** correctly. Fix one cause. Count work for callers and nearby modules as well as work at the fix site.
 
 ## 1. Find targets
 
@@ -25,21 +25,23 @@ If multiple targets qualify, score them yourself on the same scale: benefit (1�
 
 ## 3. Trace the baseline
 
-Name a concrete, plausible next change that exposes the selected cause. Ask an `explorer` to trace it from the entry points through the affected code and tests. Use the current design for a standalone refactor. For a feature or bug fix, use the most direct design that delivers the requested behavior.
+Name a concrete, plausible next change that exposes the selected cause. Ask an `explorer` to trace it from the entry points through the affected code and tests. Have it trace the cause to its source and identify other sites that share it. Use the current design for a standalone refactor. For a feature or bug fix, use the most direct design that delivers the requested behavior.
 
 Record evidence for each symptom. Cite code or tests, or name what you checked when you find no burden.
 
 | Symptom | Baseline evidence for the next change |
 | --- | --- |
-| Change amplification | Which independent places must change together? Include tests and fixtures, even when their expected outcomes stay the same. |
-| Cognitive load | Which rules, state, or call order must callers and maintainers know? |
-| Unknown unknowns | Which required facts are missing from the interface? Where must a maintainer look for them? Check callers, tests, and configuration. |
+| **Edits** (change amplification) | List the sites that must change together. Include tests and fixtures that must change even when their expected results stay the same. |
+| **Facts** (cognitive load) | List the concepts a maintainer must distinguish and the rules, state conditions, or call order they must know. For each, state which edit or test decision depends on it. |
+| **Discovery** (unknown unknowns) | Identify required facts or edit sites that the entry points and interface do not point to. Check callers, tests, and configuration. Cite where you found each item and what would go wrong if you missed it. |
 
 ## 4. Choose a fix
 
-Compare two or three fixes for the same cause. Include the most direct option. If only one fix is credible, explain why and compare it with the baseline. If the cause spans modules, compare removing it at the source with fixing one site. If a simpler behavior rule is viable, compare it with the best fix that preserves behavior.
+Compare two or three fixes for the same cause. Include the most direct fix and a **structural fix** that removes work across affected sites. For example, give a shared rule one owner or change an interface so callers no longer enforce the rule. Evaluate the structural fix even if it needs scope approval. If the trace shows no credible structural fix, cite the sites checked and explain why. If only one fix is credible, compare it with the baseline. If a simpler behavior rule is viable, compare it with the best fix that preserves behavior.
 
-Give a subagent the scope, options, baseline, and next change. Ask it to flag missing options, trace how each fix handles the request, and score each fix against the baseline for each symptom: −2 much worse, −1 worse, 0 unchanged, +1 better, +2 much better. Require evidence for each score: edits, facts, or lookups the fix adds, removes, or leaves unchanged. Sum the scores. Record implementation effort, verification effort, and risk separately.
+For **Facts**, consider whether one general concept can replace several. Compare the distinctions it removes with any new rules or exceptions that callers or maintainers must learn.
+
+Give a subagent the scope, options, baseline, and next change. Ask it to flag missing options, trace how each fix handles the request, and score each fix against the baseline for each symptom: −2 much worse, −1 worse, 0 unchanged, +1 better, +2 much better. Require before-and-after evidence for each score. For example, an interface note can make a fact easier to find. It does not remove the fact or change which sites need edits. Sum the scores. Record implementation effort, verification effort, and risk separately.
 
 Check the evidence. A fix qualifies if its total is positive and the reduction justifies its cost and risk. Prefer the greatest reduction among qualifying fixes. In open search, follow the cause across modules when the evidence supports it.
 
