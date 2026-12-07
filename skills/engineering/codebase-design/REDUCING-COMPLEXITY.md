@@ -20,6 +20,7 @@ Read **Edge** and **Effect** together: the first names the starting concept, and
 | **Dependencies** | Increase **cognitive load**. | List what a developer must learn: types, call order, defaults, and other rules. |
 | **Obscurity** | Increases **cognitive load**. | Identify which facts are hard to find and where a maintainer has to look for them. |
 | **Obscurity** | Creates **unknown unknowns**. | Find constraints and required edits a maintainer could miss. Make necessary dependencies visible through a type, name, or contract. |
+| **Names borrowed across modules** | Can reveal **information leakage**. | Ask what rule or representation the borrowed name makes the receiving module depend on. If the dependency is real, record `module → depends on → decision`. Shared domain terms alone do not indicate a leak. |
 | **Information leakage** | Creates **dependencies**. | Find decisions that multiple modules must know. Check for **back-door leakage**: two implementations can assume the same format or rule even when neither interface mentions it. |
 | **Overexposure** | Increases **cognitive load**. | Check which facts common callers must learn only to support rare uses. |
 
