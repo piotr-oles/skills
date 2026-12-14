@@ -112,6 +112,6 @@ Good interfaces make testing natural:
 
 ## Going deeper
 
-- **Information hiding and general-purpose interfaces** — see [REDUCING-COMPLEXITY.md](REDUCING-COMPLEXITY.md) to trace leaked decisions and compare which facts callers must know.
+- **Information hiding, general-purpose interfaces, and red flags** — see [REDUCING-COMPLEXITY.md](REDUCING-COMPLEXITY.md) to spot design red flags, trace leaked decisions, and compare which facts callers must know.
 - **Deepening a cluster given its dependencies** — see [DEEPENING.md](DEEPENING.md): dependency categories, seam discipline, and replace-don't-layer testing.
 - **Exploring alternative interfaces** — see [DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md): spin up parallel sub-agents to design the interface several radically different ways, then compare on depth, locality, and seam placement.
