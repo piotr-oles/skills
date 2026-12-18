@@ -10,16 +10,22 @@ Design interfaces around the knowledge each module must own. Hide decisions that
 
 ## Concept graph
 
-Read the first column and **Effect** together: the first names the starting concept, and **Effect** states its relationship to another concept. Spot a **red flag**, trace its effect back to a **complexity cause**, then use a **design lever** to test a change. If two rules suggest different owners, put the decision where it can change without forcing unrelated modules to know it or repeat it.
+In each table below, read the first column and **Effect** together: the first names the starting concept, and **Effect** states its relationship to another concept. Spot a **red flag**, trace its effect back to a **complexity cause**, then use a **design lever** to test a change. If two rules suggest different owners, put the decision where it can change without forcing unrelated modules to know it or repeat it.
 
 ### Complexity causes
 
-| Cause | Effect | Check |
-| --- | --- | --- |
-| **Dependencies** | Can cause **change amplification**. | List the places a maintainer must edit when a decision changes. |
-| **Dependencies** | Increase **cognitive load**. | List what a developer must learn: types, call order, defaults, and other rules. |
-| **Obscurity** | Increases **cognitive load**. | Identify which facts are hard to find and where a maintainer has to look for them. |
-| **Obscurity** | Creates **unknown unknowns**. | Find constraints and required edits a maintainer could miss. Make necessary dependencies visible through a type, name, or contract. |
+- **Dependencies → change amplification:** List the places a maintainer must edit when a decision changes.
+- **Dependencies → cognitive load:** List what a developer must learn: types, call order, defaults, and other rules.
+- **Obscurity → cognitive load:** Identify which facts are hard to find and where a maintainer must look for them.
+- **Obscurity → unknown unknowns:** Find constraints and required edits a maintainer can miss, for example:
+  - call order, lifecycle, and locking rules
+  - shared state, config, and hidden input mutation
+  - event flows, hooks, and dynamic wiring (reflection, DI, string lookups)
+  - persisted or wire formats (DB, cache, queues)
+  - implicit units or invariants (time units, time zones, sort order)
+  - untyped/structural matches and silent catch-alls (default branches, parallel tables)
+
+  Check whether breaking one or adding a case fails loudly at build or test time, or silently at runtime. Make necessary dependencies visible through types, names, or contracts.
 
 ### Red flags
 
