@@ -63,6 +63,7 @@ When designing an interface, ask:
 
 - **Depth applies at every scale.** A deep module can hold internal modules behind **internal seams** (private to its implementation, used by its own tests) alongside the **external seam** at its interface — and each internal module still has to earn its keep at its own interface.
 - **The deletion test (package, class, function).** Imagine deleting the module and inlining it into its callers. If complexity vanishes — or a single caller already owns the same knowledge — inline it. Keep it only when deleting it forces complexity to reappear across callers or breaks a real seam.
+- **Peer symmetry at a seam.** Place peer **adapters** behind the same **seam** at the same structural level, even when one adapter is small. Apply the deletion test to the **seam**, not to inline one thin sibling while splitting out a large one.
 - **The interface is the test surface.** Callers and tests cross the same seam. If you want to test *past* the interface, the module is probably the wrong shape.
 - **One adapter means a hypothetical seam. Two adapters means a real one.** Don't introduce a seam unless something actually varies across it.
 
