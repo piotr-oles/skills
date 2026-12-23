@@ -49,7 +49,7 @@ When the user states how something works, check whether the code agrees. If you 
 
 When a term is resolved, update the `CONTEXT.md` for that context right there. Don't batch these up — capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
 
-`CONTEXT.md` should be totally devoid of implementation details. Do not treat it as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+Keep `CONTEXT.md` a durable domain glossary — concepts that outlive refactors, never concrete values, signatures, or current code behavior (see [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md)).
 
 ### Offer ADRs sparingly
 

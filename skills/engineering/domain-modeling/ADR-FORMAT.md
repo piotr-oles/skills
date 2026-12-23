@@ -14,6 +14,8 @@ Create the `docs/adr/` directory lazily — only when the first ADR is needed.
 
 That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why* — not in filling out sections.
 
+**Write durable ADRs.** Anchor context, options, and consequences in domain concepts (`CONTEXT.md`) and external constraints (specs, platform limits), not internal symbol, file, or helper names that change on refactor.
+
 ## Optional sections
 
 Only include these when they add genuine value. Most ADRs won't need them.

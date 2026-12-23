@@ -32,5 +32,6 @@ See [CONTEXT.md](./CONTEXT.md) for the ubiquitous language of this area.
 
 - **Be opinionated.** Pick one canonical term per concept. If you choose `Customer` over `Client`, use `Customer` everywhere — in code, tests, docs.
 - **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
+- **Write durable definitions.** Describe what the concept *is* in domain terms that survive refactors, renames, and added variants. Leave concrete enum values, field lists, callback shapes, and specific behavioral rules to code — restating them builds a cache that rots into sediment. *(Test: if adding a variant or refactoring an internal module breaks the sentence, make it more abstract.)*
 - **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong. Before adding a term, ask: is this concept unique to this context, or a general programming concept? Only the former belongs.
 - **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
